@@ -138,8 +138,8 @@ export default function InvestorSlotSelection() {
 
           {/* Summary of selections */}
           <div style={{ display: 'inline-flex', flexDirection: 'column', gap: 8, textAlign: 'left' }}>
-            {selected.sort((a, b) => a.rank - b.rank).map(sel => {
-              const slot = slots.find(s => s.id === sel.slotId)
+            {[...selected].sort((a: { slotId: number; rank: number }, b: { slotId: number; rank: number }) => a.rank - b.rank).map((sel: { slotId: number; rank: number }) => {
+              const slot = slots.find((s: SlotWithStats) => s.id === sel.slotId)
               if (!slot) return null
               return (
                 <div key={sel.rank} style={{
@@ -416,8 +416,8 @@ export default function InvestorSlotSelection() {
               </div>
               {selected.length > 0 && (
                 <div style={{ display: 'flex', gap: 4, marginTop: 4 }}>
-                  {selected.sort((a, b) => a.rank - b.rank).map(sel => {
-                    const slot = slots.find(s => s.id === sel.slotId)
+                  {[...selected].sort((a: { slotId: number; rank: number }, b: { slotId: number; rank: number }) => a.rank - b.rank).map((sel: { slotId: number; rank: number }) => {
+                    const slot = slots.find((s: SlotWithStats) => s.id === sel.slotId)
                     return (
                       <span key={sel.rank} className={`badge badge-rank badge-rank-${sel.rank}`}>
                         {rankLabels[sel.rank - 1]}: Slot {slot?.slot_order}
